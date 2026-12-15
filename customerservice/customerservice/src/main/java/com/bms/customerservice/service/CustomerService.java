@@ -44,7 +44,7 @@ import tools.jackson.databind.ObjectMapper;
 
 @Service
 public class CustomerService {
-	@Value("${theater.url:theaterUrl +}")
+	@Value("${theater.url:https://bookmyshowclone-cinebook-3.onrender.com}")
 	private String theaterUrl;
 
     @Autowired
@@ -149,7 +149,7 @@ public class CustomerService {
             String name) {
 
         String url =
-                "theaterUrl +/customer/findMovie?movieName=" + name;
+                "https://bookmyshowclone-cinebook-3.onrender.com/customer/findMovie?movieName=" + name;
 
         ResponseEntity<ResponseStructure<List<createMovieDto>>> response =
                 restTemplate.exchange(
@@ -168,7 +168,7 @@ public class CustomerService {
             long id) {
 
         String url =
-                "theaterUrl +/shows/seats/available?showId=" + id;
+                "https://bookmyshowclone-cinebook-3.onrender.com/shows/seats/available?showId=" + id;
 
         ResponseEntity<ResponseStructure<List<SeatDto>>> response =
                 restTemplate.exchange(
@@ -257,7 +257,7 @@ public class CustomerService {
 
             // 3. Get Show Details From Theater Service
             String showUrl =
-                    "theaterUrl +/theater/findShow?showId=" + showId;
+                    "https://bookmyshowclone-cinebook-3.onrender.com/theater/findShow?showId=" + showId;
 
             ResponseEntity<ResponseStructure<ShowDto>> showResponse =
                     restTemplate.exchange(
@@ -278,7 +278,7 @@ public class CustomerService {
 
             // 4. Get Available Seats From Theater Service
             String seatUrl =
-                    "theaterUrl +/shows/seats/available?showId=" + showId;
+                    "https://bookmyshowclone-cinebook-3.onrender.com/shows/seats/available?showId=" + showId;
 
             ResponseEntity<ResponseStructure<List<SeatDto>>> seatResponse =
                     restTemplate.exchange(
@@ -494,7 +494,7 @@ public class CustomerService {
 	                }
 
 	                String seatUrl =
-	                	    "theaterUrl +/theater/show/bookSeats?showId="
+	                	    "https://bookmyshowclone-cinebook-3.onrender.com/theater/show/bookSeats?showId="
 	                	    + dto.getShowId();
 
 	                HttpEntity<List<String>> request =
@@ -656,7 +656,7 @@ public class CustomerService {
 	    }
 
 	    // Send request to Theater Service to release seats
-	    String url = "theaterUrl +/shows/seats/cancel?showId="
+	    String url = "https://bookmyshowclone-cinebook-3.onrender.com/shows/seats/cancel?showId="
 	            + ticket.getShowId();
 
 	    HttpEntity<List<String>> request = new HttpEntity<>(seatNumbers);
