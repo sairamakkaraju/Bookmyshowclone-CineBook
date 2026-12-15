@@ -17,7 +17,7 @@ const L = {
     ]),
 };
 // Backend addresses. Change these if your services run on other ports.
-const API = { c: "http://localhost:8081", t: "http://localhost:8082" };
+const API = { c: "https://bookmyshowclone-cinebook-5.onrender.com", t: "https://bookmyshowclone-cinebook-3.onrender.com" };
 const U = (u) => API[u[1]] + u.slice(2);
 const enc = encodeURIComponent;
 let TH = [],
