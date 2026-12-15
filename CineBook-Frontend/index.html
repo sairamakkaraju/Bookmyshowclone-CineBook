@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="shortcut icon" href="./Assets/CineBook icon.png" type="image/x-icon">
+    <title>CineBook</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1>CineBook</h1>
+      <button id="tc" class="on">Customer</button
+      ><button id="tt" class="alt">Admin</button><span id="who"></span>
+    </header>
+    <main>
+      <div id="cust">
+        <section id="auth">
+          <h2>Welcome to CineBook</h2>
+          <form id="wf">
+            <label>Name<input id="cn" required /></label
+            ><label>Email<input id="ce" type="email" required /></label
+            ><button>Log in as customer</button>
+          </form>
+          <details>
+            <summary>New customer? Register</summary>
+            <form id="rf">
+              <label>Name<input name="name" required /></label
+              ><label>Email<input name="email" type="email" required /></label
+              ><label
+                >Phone<input
+                  name="phone"
+                  inputmode="numeric"
+                  maxlength="10"
+                  required /></label
+              ><label
+                >Age<input name="age" type="number" min="1" required /></label
+              ><label>Gender<input name="gender" required /></label
+              ><button>Register</button>
+            </form>
+          </details>
+          <p>Or manage theaters, movies and shows</p>
+          <button id="asAdmin" class="alt">Enter as admin</button>
+        </section>
+        <div id="app" hidden>
+          <section>
+            <h2>Now showing</h2>
+            <div id="movies" class="movies"></div>
+          </section>
+          <section id="finder" hidden>
+            <h2 id="mt"></h2>
+            <div id="dates" class="row"></div>
+            <div id="shows"></div>
+          </section>
+          <section id="book" hidden></section>
+          <section>
+            <h2>My tickets</h2>
+            <div class="row"><button id="hist">Show my tickets</button></div>
+            <div id="tickets"></div>
+            <div id="tops"></div>
+            <div id="tout"></div>
+          </section>
+          <details>
+            <summary>Account and movie lookup</summary>
+            <div id="acct"></div>
+            <div id="aout"></div>
+          </details>
+        </div>
+      </div>
+      <div id="thea" hidden>
+        <section>
+          <h2>Overview</h2>
+          <div id="ov"></div>
+        </section>
+        <section>
+          <h2>Create a show</h2>
+          <div id="mk"></div>
+        </section>
+        <div id="ops"></div>
+        <section id="res">
+          <h2>Result</h2>
+          <div id="out">Run an action to see its result here.</div>
+        </section>
+      </div>
+    </main>
+    <div id="msg" role="status" hidden></div>
+    <script src="app.js"></script>
+  </body>
+</html>
