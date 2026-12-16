@@ -22,7 +22,7 @@ public class MovieService {
     @Autowired
     private MoiveRepository movieRepository;
 
-
+// create movie
     public ResponseEntity<ResponseStructure<Movie>> createMovie( createMovieDto createMovieDto) {
 
         Optional<Movie> movieOptional = movieRepository.findBytitle(createMovieDto.getTitle());
@@ -38,6 +38,7 @@ public class MovieService {
         newMovie.setCasts(createMovieDto.getCasts());
         newMovie.setDuration(createMovieDto.getDuration());
         newMovie.setLanguage(createMovieDto.getLanguage());
+        newMovie.setPosterUrl(createMovieDto.getPosterUrl());   // NEW: save the poster
 
         Movie savedMovie = movieRepository.save(newMovie);
 
@@ -113,6 +114,11 @@ public class MovieService {
 
         movie.setTitle(dto.getTitle());
         movie.setDescription(dto.getDescription());
+
+        // NEW: update the poster only when a link is given, so a blank field keeps the old poster
+        if (dto.getPosterUrl() != null && !dto.getPosterUrl().isBlank()) {
+            movie.setPosterUrl(dto.getPosterUrl());
+        }
 
         return movieRepository.save(movie);
     }
